@@ -1,0 +1,175 @@
+2295. Replace Elements in an Array
+
+
+You are given a 0-indexed array nums that consists of n distinct positive integers. Apply m operations to this array, where in the ith operation you replace the number operations[i][0] with operations[i][1].
+
+It is guaranteed that in the ith operation:
+
+operations[i][0] exists in nums.
+operations[i][1] does not exist in nums.
+Return the array obtained after applying all the operations.
+
+ 
+
+Example 1:
+
+Input: nums = [1,2,4,6], operations = [[1,3],[4,7],[6,1]]
+Output: [3,2,7,1]
+Explanation: We perform the following operations on nums:
+- Replace the number 1 with 3. nums becomes [3,2,4,6].
+- Replace the number 4 with 7. nums becomes [3,2,7,6].
+- Replace the number 6 with 1. nums becomes [3,2,7,1].
+We return the final array [3,2,7,1].
+Example 2:
+
+Input: nums = [1,2], operations = [[1,3],[2,1],[3,2]]
+Output: [2,1]
+Explanation: We perform the following operations to nums:
+- Replace the number 1 with 3. nums becomes [3,2].
+- Replace the number 2 with 1. nums becomes [3,1].
+- Replace the number 3 with 2. nums becomes [2,1].
+We return the array [2,1].
+ 
+
+Constraints:
+
+n == nums.length
+m == operations.length
+1 <= n, m <= 105
+All the values of nums are distinct.
+operations[i].length == 2
+1 <= nums[i], operations[i][0], operations[i][1] <= 106
+operations[i][0] will exist in nums when applying the ith operation.
+operations[i][1] will not exist in nums when applying the ith operation.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class Solution:
+    def arrayChange(self, nums: List[int], operations: List[List[int]]) -> List[int]:
+        pos = {num: i for i, num in enumerate(nums)}
+
+        for old, new in operations:
+            idx = pos[old]
+
+            nums[idx] = new
+
+            del pos[old]
+            pos[new] = idx
+
+        return nums
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class Solution:
+    def arrayChange(self, nums: list[int], ops: list[list[int]]) -> list[int]:
+        final_map = {}
+        get = final_map.get
+        for old_val, new_val in reversed(ops):
+            final_map[old_val] = get(new_val, new_val)
+        return [get(num, num) for num in nums]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class Solution:
+    def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
+        mp = dict()
+        for x, y in reversed(operations):
+            mp[x] = mp.get(y, y)
+        return [mp.get(x, x) for x in nums]
+
+        # x2i = {x: i for i, x in enumerate(nums)}
+        # for x, y in operations:
+        #     i = x2i[x]
+        #     nums[i] = y
+        #     del x2i[x]
+        #     x2i[y] = i
+
+        # return nums
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class Solution:
+    def arrayChange(self, nums: list[int], ops: list[list[int]]) -> list[int]:
+        final_map: dict[int, int] = {}
+        get = final_map.get
+        for old_val, new_val in reversed(ops):
+            final_map[old_val] = get(new_val, new_val)
+        return [get(num, num) for num in nums]
